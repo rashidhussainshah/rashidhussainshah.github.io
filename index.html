@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashid Bukhari - Senior Full Stack Engineer</title>
+    <meta name="description" content="Senior Software Engineer with 7+ years of experience specializing in Angular, Vue.js, Laravel, and AWS. Expert in building scalable enterprise applications.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: var(--white);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--secondary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.75rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(241, 245, 249, 0.9);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.25rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.75rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.75rem;
+        }
+
+        .highlight-item .icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+        }
+
+        .stat-item h4 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: var(--light);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .skill-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1.25rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .skill-tag {
+            background: var(--light);
+            padding: 0.6rem 1.1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Projects Section */
+        #projects {
+            background: var(--light);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .project-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            color: var(--primary-dark);
+            gap: 0.75rem;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: var(--light);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4rem;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--primary);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .timeline-content .company {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content .period {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+            background: var(--light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        .timeline-content ul {
+            list-style-position: inside;
+            color: var(--gray);
+        }
+
+        .timeline-content li {
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+            line-height: 1.7;
+        }
+
+        .timeline-content li::marker {
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--dark);
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            color: var(--secondary);
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .contact-item-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item-content h4 {
+            font-size: 1rem;
+            color: var(--light);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item-content p {
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .contact-item-content a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item-content a:hover {
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            color: var(--light);
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 10;
+            clear: both;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        footer p {
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero {
+                padding-top: 100px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.25rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .timeline {
+                padding-left: 2.5rem;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-item::before {
+                left: -3rem;
+            }
+
+            .contact-info {
+                order: 2;
+            }
+
+            .contact-form {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                min-height: 90vh;
+                padding-top: 100px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-category h3 {
+                font-size: 1.2rem;
+            }
+
+            .project-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.5rem;
+                width: 12px;
+                height: 12px;
+            }
+
+            section {
+                padding: 3rem 1.25rem;
+            }
+
+            nav .container {
+                padding: 0 1.25rem;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 1rem 1.25rem;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+
+            .social-link {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-badge {
+                font-size: 0.85rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem;
+            }
+
+            .stat-item h4 {
+                font-size: 2rem;
+            }
+
+            .project-image {
+                height: 180px;
+                font-size: 2.5rem;
+            }
+
+            .tech-badge {
+                font-size: 0.8rem;
+                padding: 0.35rem 0.85rem;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+    <div class="container">
+        <div class="logo">Rashid Bukhari</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Available for Remote Opportunities</div>
+            <h1>Senior Full Stack<br><span style="color: var(--secondary)">Software Engineer</span></h1>
+            <p class="subtitle">JavaScript • TypeScript • Angular • Vue.js • Laravel • AWS</p>
+            <p>Building scalable enterprise applications with 7+ years of experience. Specialized in end-to-end development, from architecture design to deployment, with expertise in Angular (9-19), Vue.js/Nuxt.js, React, Laravel, and cloud infrastructure.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="https://www.linkedin.com/in/rashid-bukhari" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <p class="section-subtitle">Passionate about building robust, scalable applications that solve real-world problems</p>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Passionate Software Architect from Lahore, Pakistan</h3>
+                <p>As a seasoned software engineer and architect with over 7 years of experience, I specialize in designing and building robust, scalable applications across diverse industries. My expertise spans the full development lifecycle—from system architecture and microservices design to implementation, deployment, and ongoing optimization.</p>
+                <p>I've successfully architected and delivered large-scale, high-performance applications with advanced capabilities including microservices architecture, complex database query optimization, payment gateway integrations, real-time notifications, search optimization with Algolia, OCR API development using Python and Tesseract, WordPress customization, and seamless third-party API integrations like SAP, Stripe, PayPal, and WooCommerce.</p>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <div class="icon">✓</div>
+                        <p><strong>Enterprise Architecture:</strong> Designed scalable microservices architectures serving thousands of users with 99.9% uptime</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="icon">✓</div>
+                        <p><strong>Database Expertise:</strong> Optimized complex queries reducing response times by 50-70% through strategic indexing and query restructuring</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="icon">✓</div>
+                        <p><strong>International Experience:</strong> Collaborated with development teams across Sweden, UK, and USA on mission-critical applications</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="icon">✓</div>
+                        <p><strong>Team Productivity:</strong> Automated team tracking using Clockify API with Slack integration for real-time reporting and transparency</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="icon">✓</div>
+                        <p><strong>Technical Leadership:</strong> Led engineering teams, conducted architecture reviews, and mentored developers on best practices</p>
+                    </div>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <h4>7+</h4>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50+</h4>
+                    <p>Projects Delivered</p>
+                </div>
+                <div class="stat-item">
+                    <h4>15+</h4>
+                    <p>Technologies</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100%</h4>
+                    <p>Remote Work</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">Technical <span>Expertise</span></h2>
+        <p class="section-subtitle">Comprehensive skill set across modern web technologies and frameworks</p>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3><span class="skill-icon">⚡</span>Frontend Frameworks</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Angular (9-19)</span>
+                    <span class="skill-tag">Vue.js</span>
+                    <span class="skill-tag">Nuxt.js</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Vuex</span>
+                    <span class="skill-tag">Vuetify</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><span class="skill-icon">🎨</span>UI/UX Technologies</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">JavaScript (ES6+)</span>
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">Responsive Design</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><span class="skill-icon">🔧</span>Backend Development</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">Laravel</span>
+                    <span class="skill-tag">Laravel Lumen</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Code Review</span>
+                    <span class="skill-tag">Performance Optimization</span>
+                    <span class="skill-tag">Security Best Practices</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><span class="skill-icon">🔗</span>API & Integration</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">RESTful APIs</span>
+                    <span class="skill-tag">SAP API</span>
+                    <span class="skill-tag">Stripe / PayPal</span>
+                    <span class="skill-tag">Slack API</span>
+                    <span class="skill-tag">WooCommerce</span>
+                    <span class="skill-tag">Algolia Search</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><span class="skill-icon">🛠️</span>Tools & Methods</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Jira / Asana</span>
+                    <span class="skill-tag">Postman</span>
+                    <span class="skill-tag">PhpStorm</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">Agile / Scrum</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><span class="skill-icon">🎯</span>Specializations</h3>
+                <div class="skill-tags">
+                    <div class="skill-tags">
+                        <span class="skill-tag">System Architecture</span>
+                        <span class="skill-tag">Team Leadership</span>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <p class="section-subtitle">Real-world applications I've architected and delivered</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">🏢</div>
+                <div class="project-content">
+                    <h3>4sure AG - Chemical Products Platform</h3>
+                    <p>Led development of world-leading chemical products platform for Swedish company. Implemented real-time notifications, SAP API integration, and seamless frontend-backend synchronization across multiple projects.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Angular</span>
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">SAP API</span>
+                        <span class="tech-badge">Real-time Features</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="javascript:void(0)" class="project-link">View Details →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">📊</div>
+                <div class="project-content">
+                    <h3>Marker - Enterprise Project Management</h3>
+                    <p>Built and maintained enterprise-level product with advanced security features (2FA, user sessions), optimized performance, and comprehensive admin panel. Handled real-time issues and user feedback at scale.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Angular</span>
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">2FA Security</span>
+                        <span class="tech-badge">Admin Panel</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="javascript:void(0)" class="project-link">Case Study →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🏥</div>
+                <div class="project-content">
+                    <h3>1StopChiro - Healthcare Management System</h3>
+                    <p>Architected complete healthcare platform with doctor panel (Laravel + Voyager), patient management system (Angular), and dynamic content management. Led project as technical lead from database design to deployment.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Angular</span>
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">Voyager</span>
+                        <span class="tech-badge">MySQL</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="javascript:void(0)" class="project-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🏠</div>
+                <div class="project-content">
+                    <h3>HomeKeyInn - Property Management</h3>
+                    <p>Laravel-based property management platform with custom client requirements integration, new feature development, and real-time issue resolution. Delivered robust solution for property rental management.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">PHP</span>
+                        <span class="tech-badge">MySQL</span>
+                        <span class="tech-badge">RESTful API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="javascript:void(0)" class="project-link">View Project →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">📱</div>
+                <div class="project-content">
+                    <h3>QuickFill - Mobile App Backend</h3>
+                    <p>Designed and developed comprehensive API backend for Android/iOS mobile application. Created scalable database schema and RESTful APIs ensuring seamless mobile-server communication.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">API Development</span>
+                        <span class="tech-badge">Mobile Backend</span>
+                        <span class="tech-badge">MySQL</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="javascript:void(0)" class="project-link">Technical Details →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🛒</div>
+                <div class="project-content">
+                    <h3>E-Commerce Platforms - Multiple Projects</h3>
+                    <p>Developed 20+ e-commerce and multi-vendor websites with Algolia instant search, Stripe/PayPal integration, MailChimp automation, and complete admin management using Voyager. Angular CLI frontend with Laravel backend.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Angular</span>
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">Stripe/PayPal</span>
+                        <span class="tech-badge">Algolia</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="javascript:void(0)" class="project-link">Portfolio →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">⏱️</div>
+                <div class="project-content">
+                    <h3>Team Tracking & Slack Integration</h3>
+                    <p>Automated team productivity system integrating Clockify API with Slack for real-time time tracking reports, automated reminders, and project analytics shared directly to team channels.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">Clockify API</span>
+                        <span class="tech-badge">Slack API</span>
+                        <span class="tech-badge">Automation</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="javascript:void(0)" class="project-link">View Details →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience">
+    <div class="container">
+        <h2 class="section-title">Professional <span>Experience</span></h2>
+        <p class="section-subtitle">Building enterprise solutions across international markets</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Senior Software Development Engineer</h3>
+                    <p class="company"><a href="https://www.4-sure.net/" target="_blank" style="color: var(--primary); text-decoration: none;">4sure AG</a> - Sweden (Remote)</p>
+                    <p class="period">May 2023 - April 2024 • 1 year</p>
+                    <ul>
+                        <li>Drove continuous improvement and innovation for world-leading chemical products platform</li>
+                        <li>Integrated SAP API to optimize operations and streamline business processes</li>
+                        <li>Implemented real-time notifications system enhancing user engagement by 40%</li>
+                        <li>Enhanced UX through iterative improvements based on user feedback and analytics</li>
+                        <li>Extended database schema to support new features while maintaining data integrity</li>
+                        <li>Developed and integrated RESTful APIs for seamless frontend-backend communication</li>
+                        <li>Upgraded technology stack ensuring compatibility and leveraging latest features</li>
+                        <li>Provided critical support across multiple concurrent projects</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Senior Software Development Engineer</h3>
+                    <p class="company"><a href="https://nextbridge.com/" target="_blank" style="color: var(--primary); text-decoration: none;">Nextbridge Ltd.</a> - Lahore, Pakistan</p>
+                    <p class="period">July 2021 - May 2023 • 1 year 11 months</p>
+                    <ul>
+                        <li>Led development and maintenance of enterprise-level Project Marker product</li>
+                        <li>Implemented advanced security features including 2FA and secure user session management</li>
+                        <li>Enhanced existing features based on client and user feedback, improving satisfaction by 35%</li>
+                        <li>Optimized application performance reducing load times by 50% through code refactoring</li>
+                        <li>Investigated and resolved real-time application issues, maintaining 99.8% uptime</li>
+                        <li>Designed and developed scalable database schemas supporting growing user base</li>
+                        <li>Created and extended RESTful APIs enabling new feature development</li>
+                        <li>Managed comprehensive admin panel for product configuration and user management</li>
+                        <li>Led sprint planning, requirements gathering, and cross-functional team coordination</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Full Stack Developer</h3>
+                    <p class="company"><a href="https://technerds.com/" target="_blank" style="color: var(--primary); text-decoration: none;">TechNerds.com</a> - Lahore, Pakistan</p>
+                    <p class="period">March 2019 - June 2021 • 2 years 4 months</p>
+                    <ul>
+                        <li><strong>1StopChiro:</strong> Led complete healthcare platform development from concept to deployment</li>
+                        <li>Designed comprehensive database architecture supporting complex healthcare workflows</li>
+                        <li>Built doctor management panel using Laravel + Voyager for administrative control</li>
+                        <li>Developed patient portal using Angular for appointment scheduling and records management</li>
+                        <li>Implemented dynamic content management system enabling non-technical content updates</li>
+                        <li><strong>HomeKeyInn:</strong> Integrated custom client requirements into Laravel-based property platform</li>
+                        <li><strong>QuickFill Mobile App:</strong> Architected complete API backend for iOS/Android application</li>
+                        <li>Created RESTful APIs with comprehensive documentation for mobile development team</li>
+                        <li>Served as Project Lead managing timelines, stakeholder communication, and team coordination</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Angular, Vue.js, Nuxt.js, PHP Laravel Developer</h3>
+                    <p class="company"><a href="https://www.dotlogics.com/" target="_blank" style="color: var(--primary); text-decoration: none;">Dotlogics Inc.</a> - Lahore, Pakistan</p>
+                    <p class="period">January 2018 - February 2019 • 1 year 2 months</p>
+                    <ul>
+                        <li>Developed 20+ e-commerce websites using Angular CLI frontend and Laravel backend</li>
+                        <li>Integrated Algolia instant search synchronizing local database for lightning-fast searches</li>
+                        <li>Implemented Stripe and PayPal payment gateways with secure transaction processing</li>
+                        <li>Built MailChimp integration for automated email marketing campaigns</li>
+                        <li>Developed comprehensive user management modules with role-based access control</li>
+                        <li>Created admin panels using Voyager for product, user, and content management</li>
+                        <li>Integrated and consumed RESTful APIs throughout Angular applications</li>
+                        <li>Implemented form validations using Angular reactive forms for data integrity</li>
+                        <li>Contributed to company's official Nuxt.js website development and maintenance</li>
+                        <li>Designed and launched multiple multi-vendor e-commerce platforms</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title" style="color: white;">Let's <span>Connect</span></h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">Available for remote opportunities and interesting projects</p>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!</p>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">📧</div>
+                    <div class="contact-item-content">
+                        <h4>Email</h4>
+                        <p><a href="mailto:rashid.bukhari143@gmail.com">rashid.bukhari143@gmail.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <div class="contact-item-content">
+                        <h4>Phone</h4>
+                        <p><a href="tel:+923008968490">+92 300 8968490</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">📍</div>
+                    <div class="contact-item-content">
+                        <h4>Location</h4>
+                        <p>Lahore, Punjab, Pakistan</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">💼</div>
+                    <div class="contact-item-content">
+                        <h4>LinkedIn</h4>
+                        <p><a href="https://www.linkedin.com/in/rashid-bukhari" target="_blank">linkedin.com/in/rashid-bukhari</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="color: var(--secondary); margin-bottom: 1.5rem; font-size: 1.8rem;">Send a Message</h3>
+                <form>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Project Inquiry" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Tell me about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/rashid-bukhari" target="_blank" class="social-link" title="LinkedIn">💼</a>
+            <a href="https://github.com/rashidbukhari" target="_blank" class="social-link" title="GitHub">💻</a>
+            <a href="mailto:rashid.bukhari143@gmail.com" class="social-link" title="Email">📧</a>
+            <a href="tel:+923008968490" class="social-link" title="Phone">📱</a>
+        </div>
+        <p>&copy; 2025 Rashid Bukhari. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Built with passion for creating amazing web experiences</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Add active class to navigation on scroll
+    window.addEventListener('scroll', () => {
+        let current = '';
+        const sections = document.querySelectorAll('section');
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Form submission
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Get form values
+        const name = this.querySelector('input[type="text"]').value;
+        const email = this.querySelector('input[type="email"]').value;
+
+        // Show success message
+        alert(`Thank you ${name}! I'll get back to you at ${email} soon.`);
+
+        // Reset form
+        this.reset();
+    });
+</script>
+</body>
+</html>
